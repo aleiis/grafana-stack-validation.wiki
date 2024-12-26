@@ -50,8 +50,24 @@ Una instancia de Grafana Alloy que permite la recolección e ingesta de logs de 
 
 ### loki
 
-Una despliegue de Loki de forma monolítica que permite almacenar y consultar logs. La configuración de Cortex se especifica mediante el fichero `loki-config.yaml`, que se monta en `/config/config.yaml`.
+Una despliegue de Loki de forma monolítica que permite almacenar y consultar logs. La configuración de Loki se especifica mediante el fichero `loki-config.yaml`, que se monta en `/config/config.yaml`.
 
 ## Traces
 
-###
+En nuestra aplicación hay dos partes que generan trazas: el backend y el frontend. El backend está escrito en Go y la instrumentación puede ser manual o automática mediante un agente. El frontend es una aplicación para navegador escrita en Vue y la instrumentación es semi-automática mediante un script de JavaScript introducido antes de construir.
+
+### autoinstrumentation-go
+
+Es un agente de autoinstrumentación para Go con OTEL. Monta con volúmenes el binario en Go (`wasaphoto-bin`) y el archivo `/proc`. Envía directamente las trazas al OTEL Collector.
+
+### otel-collector
+
+Una instancia de OpenTelemtry Collector que se encarga de recolectar todas las trazas y enviarlas a Tempo. Es necesario debido a que estamos recolectando trazas generadas por un navegador web y tenemos que lidiar con las políticas CORS. 
+
+### memcached
+
+Un sistema de caché para mejorar el rendimiento de Tempo. No es realmente necesario pero sí recomendado.
+
+### Tempo
+
+Un despliegue de Tempo de forma monolítica para almacenar y consultar trazas. La configuración de Tempo se especifica mediante el fichero `tempo-config.yaml`, que se monta en `/etc/tempo.yaml`.
