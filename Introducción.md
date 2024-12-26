@@ -1,4 +1,4 @@
-# Validación de los backends de observabilidad de Grafana
+# Introducción
 
 Un despliegue básico para probar Cortex, Loki y Tempo.
 
