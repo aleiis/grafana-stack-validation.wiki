@@ -51,3 +51,7 @@ Una instancia de Grafana Alloy que permite la recolección e ingesta de logs de 
 ### loki
 
 Una despliegue de Loki de forma monolítica que permite almacenar y consultar logs. La configuración de Cortex se especifica mediante el fichero `loki-config.yaml`, que se monta en `/config/config.yaml`.
+
+## Traces
+
+###
