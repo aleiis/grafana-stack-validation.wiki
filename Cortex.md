@@ -105,3 +105,9 @@ De la misma forma que Prometheus, Cortex solo necesita un YAML de configuración
 * `blocks_storage`: Configura el almacenamiento de bloques. Utiliza almacenamiento en el sistema de archivos local (`filesystem`), aunque también se pueden usar otros servicios como S3, GCS o Azure si se desea. El sistema de archivos local solo debe utilizarse como demostrador, para producción debería configurarse otro servicio.
 
 * `compactor`: Define la configuración del "compactor", que se encarga de compactar los bloques del "block storage".
+
+Se puede encontrar más información sobre los módulos y la arquitectura de Cortex en su documentación: [https://cortexmetrics.io/docs/](https://cortexmetrics.io/docs/)
+
+También se pueden encontrar ejemplos de otros casos de uso en su repositorio de GitHub: [https://github.com/cortexproject/cortex](https://github.com/cortexproject/cortex)
+
+Por último, si necesita ayuda para redactar su archivo de configuración puede referirse a la referencia de configuración de Cortex: [https://cortexmetrics.io/docs/configuration/configuration-file/](https://cortexmetrics.io/docs/configuration/configuration-file/)
