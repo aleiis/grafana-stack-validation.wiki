@@ -83,3 +83,25 @@ scrape_configs:
 remote_write:
   - url: http://cortex:9009/api/v1/push
 ```
+
+### Cortex
+
+De la misma forma que Prometheus, Cortex solo necesita un YAML de configuración para funcionar. Este fichero especifica en detalle el funcionamiento de Cortex, aunque hay muchos valores que pueden mantenerse por defecto y no es necesario declarar. Existen muchos casos de uso pero en este caso desplegamos Cortex de forma monolítica. Aquí se explican algunas secciones definidas en este caso:
+
+* `target`: Define los módulos de Cortex que se deben iniciar y a los que va dirigida esta configuración. En caso de querer desplegar Cortex de forma monolítica debemos usar el comodín `all` para lanzar solamente los módulos imprescindibles. Además, `all` es el valor por defecto.
+
+* `auth_enabled`: Desactiva la autenticación, lo que significa que no es necesario proporcionar una cabecera `X-Scope-OrgID` en las solicitudes HTTP, y se utiliza un valor ficticio (`fake`) por defecto.
+
+* `server`: Define la configuración del servidor, como el puerto HTTP en el que escuchará (`9009`) y parámetros para gestionar el tamaño y la cantidad de mensajes que el servidor puede recibir o enviar a través de gRPC.
+
+* `limits`: Establece un límite en la cantidad de nombres de etiquetas por serie de métricas (40 en este caso).
+
+* `distributor`: Configura cómo se distribuyen las solicitudes entre los "ingesters". En este caso, se especifica que las solicitudes se distribuyan en función de todas las etiquetas y se habilita la verificación de salud para los ingesters.
+
+* `ingester_client`: Configura la comunicación con los "ingesters", estableciendo un tamaño máximo para los mensajes y habilitando la compresión en formato gzip.
+
+* `ingester`: Define los parámetros para el "ingester". En este caso, se usa un almacén en memoria para la configuración del anillo de consistencia de estos, y se define un factor de replicación de 1. También especificamos que cada "ingester" debe tener 512 tokens dentro del anillo y que el tiempo en estado "ready" y "leaving" son 0 segundos.
+
+* `blocks_storage`: Configura el almacenamiento de bloques. Utiliza almacenamiento en el sistema de archivos local (`filesystem`), aunque también se pueden usar otros servicios como S3, GCS o Azure si se desea. El sistema de archivos local solo debe utilizarse como demostrador, para producción debería configurarse otro servicio.
+
+* `compactor`: Define la configuración del "compactor", que se encarga de compactar los bloques del "block storage".
