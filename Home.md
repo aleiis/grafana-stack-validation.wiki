@@ -1,6 +1,4 @@
-Un despliegue básico para probar Cortex, Loki y Tempo.
-
-Despliega el proyecto [WASAPhoto](https://github.com/aleiis/WASAPhoto) como un sandbox para probar los principales backends de observabilidad de Grafana: Cortex, Loki y Tempo. Este sandbox se divide en tres partes: 
+Este repositorio presenta un despliegue del proyecto [WASAPhoto](https://github.com/aleiis/WASAPhoto) como un sandbox para probar los principales backends de observabilidad de Grafana: Cortex, Loki y Tempo. Este sandbox se divide en tres partes: 
 
 - **Frontend**: Aplicación web desarrollada en Vue.js que permite subir imágenes y visualizarlas. Está desplegada sobre un servidor Nginx.
 - **Backend**: API REST desarrollada en Go que gestiona toda la lógica de la aplicación.
