@@ -68,12 +68,12 @@ Una instancia de OpenTelemtry Collector que se encarga de recolectar todas las t
 
 Un sistema de caché para mejorar el rendimiento de Tempo. No es realmente necesario pero sí recomendado.
 
-### Tempo
+### tempo
 
 Un despliegue de Tempo de forma monolítica para almacenar y consultar trazas. La configuración de Tempo se especifica mediante el fichero `tempo-config.yaml`, que se monta en `/etc/tempo.yaml`.
 
 ## Data visualization
 
-### Grafana
+### frafana
 
 Un contenedor con Grafana con algunos dashboards preinstalados para ver todos los datos de los backends.
