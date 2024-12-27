@@ -71,3 +71,9 @@ Un sistema de caché para mejorar el rendimiento de Tempo. No es realmente neces
 ### Tempo
 
 Un despliegue de Tempo de forma monolítica para almacenar y consultar trazas. La configuración de Tempo se especifica mediante el fichero `tempo-config.yaml`, que se monta en `/etc/tempo.yaml`.
+
+## Data visualization
+
+### Grafana
+
+Un contenedor con Grafana con algunos dashboards preinstalados para ver todos los datos de los backends.
