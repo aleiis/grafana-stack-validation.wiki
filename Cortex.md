@@ -40,3 +40,46 @@ http://<hostname>:<port>/
 Más información en su repositorio de GitHub: [https://github.com/google/cadvisor](https://github.com/google/cadvisor)
 
 ### MySQL Server Exporter
+
+El primer paso es garantizarle el acceso al exportados a la base de datos. Esto implica crear un usuario de solo lectura con permisos para acceder a las métricas de MySQL. Este usuario puede ser creado ejecutando el siguiente script SQL:
+
+```
+CREATE USER 'exporter'@'localhost' IDENTIFIED BY 'XXXXXXXX' WITH MAX_USER_CONNECTIONS 3;
+GRANT PROCESS, REPLICATION CLIENT, SELECT ON *.* TO 'exporter'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+* `'exporter'` es el nombre del usuario.
+* `'localhost'` es el host desde el que se permite la conexión del usuario. En este caso, solo se permitirá la conexión cuando el cliente MySQL esté en el mismo servidor físico o máquina virtual que el servidor MySQL. Si queremos permitir que el usuario se conecte desde cualquier host debemos usar el comodín `%`.
+* `'XXXXXXXX'` es la contraseña del usuario.
+
+Una vez tenemos el usuario creado ya podemos iniciar el exportador para que se conecte a la base de datos y empiece a recopilar métricas. Para ello debemos especificar la dirección, el usuario y la contraseña. En nuestro caso hemos especificado la dirección y el usuario con CLI flags (`--mysqld.address` y `--mysqld.username`) y la contraseña con variables de entorno (`MYSQLD_EXPORTER_PASSWORD`). 
+
+Una vez tenemos iniciado el exportador ya podemos hacer scraping en el puerto especificado, por defecto `9104`.
+
+Más información en su repositorio de GitHub: [https://github.com/prometheus/mysqld_exporter](https://github.com/prometheus/mysqld_exporter)
+
+### Prometheus
+
+Prometheus solo necesita un YAML de configuración para poder funcionar. Este fichero debe contener los siguientes apartados:
+
+* `scrape_configs` define un conjunto de _jobs_ de los que debe hacer scraping. Cada _job_ define una serie de instancias, que son los endpoints de los que debe hacer scraping. Por ejemplo:
+
+```
+scrape_configs:
+- job_name: cadvisor
+  static_configs:
+  - targets:
+    - cadvisor:8080
+- job_name: mysql
+  static_configs:
+  - targets:
+    - database-exporter:9104
+```
+
+* `remote_write` define una serie de URL donde debe reenviar las métricas tras hacer scraping. Por ejemplo:
+
+```
+remote_write:
+  - url: http://cortex:9009/api/v1/push
+```
