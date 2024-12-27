@@ -74,6 +74,6 @@ Un despliegue de Tempo de forma monolítica para almacenar y consultar trazas. L
 
 ## Data visualization
 
-### frafana
+### grafana
 
 Un contenedor con Grafana con algunos dashboards preinstalados para ver todos los datos de los backends.
