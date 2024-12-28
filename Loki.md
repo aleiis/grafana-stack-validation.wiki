@@ -27,11 +27,11 @@ logging:
   driver: "json-file"
   options:
     max-size: "50m"  
-    ax-file: "3"
+    max-file: "3"
 ```
 
 Más información sobre los drivers de logging de Docker: [https://docs.docker.com/engine/logging/configure/](https://docs.docker.com/engine/logging/configure/)
 
 ### Recolección de logs
 
-Grafana Alloy nos va a permitir recolectar todos los logs de Docker, procesarlos y enviarlos a Loki. Grafana Alloy tiene una arquitectura basada en componentes que puedes acoplar como mejor necesites para gestionar todo tipo de datos de observabilidad.
+Grafana Alloy nos va a permitir recolectar todos los logs que almacena Docker, procesarlos y enviarlos a Loki. Grafana Alloy tiene una arquitectura basada en componentes que puedes acoplar como mejor necesites para gestionar el flujo de datos de observabilidad entre distintos servicios.
