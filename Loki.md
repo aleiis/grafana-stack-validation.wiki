@@ -38,5 +38,49 @@ Loki recibe los logs enviados por Grafana Alloy para después ser procesados, al
 
 ## Configuración
 
+### Grafana Alloy
 
+Grafana Alloy se encarga de la recopilación, transformación y entrega de datos de telemetría. Solo necesita un archivo de configuración que describa su comportamiento. Configura y conecta dinámicamente los componentes utilizando su propia sintaxis de configuración. Cada componente en la configuración realiza una de estas tareas o especifica cómo fluyen los datos y cómo se vinculan los componentes entre sí. 
 
+La sintaxis de Alloy utiliza bloques, atributos y expresiones. Se basa en una estructura declarativa que organiza configuraciones mediante bloques, los cuales definen componentes o tareas específicas. Dentro de estos bloques, se utilizan atributos para establecer propiedades o comportamientos, y expresiones para definir valores, conexiones o transformaciones. 
+
+```
+prometheus.remote_write "default" {
+  endpoint {
+    url = "http://localhost:9009/api/prom/push"
+  }
+}
+```
+
+El ejemplo anterior contiene dos bloques:
+
+1. Un bloque etiquetado, `prometheus.remote_write "default"`, que instancia un componente `prometheus.remote_write`. La etiqueta es la cadena `"default"`.
+
+2. Un bloque sin etiqueta dentro del componente, `endpoint`, que configura un endpoint para enviar métricas. Este bloque define el atributo `url` para especificar el endpoint.
+
+En nuestro caso, para realizar realizar todo el proceso de recolección e ingesta de logs para Loki desde Docker hemos utilizado cuatro componentes (ver `config.alloy`):
+
+1. El bloque `discovery.docker "docker_discovery"` configura un componente de descubrimiento de Docker etiquetado como `"docker_discovery"` con los siguientes argumentos:
+
+   - `host`: Especifica la ubicación del socket de Docker para interactuar con el daemon. **Es importante compartir con el contenedor de Alloy el socket de Docker utilizando volúmenes para que Alloy pueda tener acceso.**  
+   - `refresh_interval`: Indica cada cuanto tiempo se actualiza el descubrimiento de contenedores.
+
+2. El bloque `discovery.relabel "docker_relabel"` define reglas de relabeling para transformar o añadir etiquetas a los datos descubiertos:
+
+   - El bloque `rule` define una regla interna con los siguientes argumentos:
+     - `source_labels`: Etiqueta de origen (`__meta_docker_container_name`).  
+     - `regex`: Aplica una expresión regular para extraer el nombre del contenedor.  
+     - `target_label`: Crea una nueva etiqueta llamada `container` con el valor procesado.
+
+3. El bloque `loki.source.docker "docker_scraping"` configura la recopilación de logs desde los contenedores Docker:
+
+   - `host`: Define la ubicación del socket de Docker.  
+   - `targets`: Usa los contenedores detectados por `docker_discovery`.  
+   - `forward_to`: Los datos recopilados se envían al componente `loki_push`.  
+   - `relabel_rules`: Aplica las reglas definidas en `docker_relabel`.  
+   - `refresh_interval`: Tiempo de actualización.
+
+4. El bloque `loki.write "loki_push"` define la conexión con Loki para almacenar los logs:
+
+   - `endpoint`: Especifica la URL del servidor Loki donde se enviarán los datos (`http://loki:3100/loki/api/v1/push`).  
+   - `external_labels`: Permite añadir etiquetas adicionales a los datos enviados.
