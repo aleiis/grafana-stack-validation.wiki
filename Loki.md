@@ -84,3 +84,11 @@ En nuestro caso, para realizar realizar todo el proceso de recolección e ingest
 
    - `endpoint`: Especifica la URL del servidor Loki donde se enviarán los datos (`http://loki:3100/loki/api/v1/push`).  
    - `external_labels`: Permite añadir etiquetas adicionales a los datos enviados.
+
+Más información sobre Grafana Alloy en su documentación: [https://grafana.com/docs/alloy/latest/](https://grafana.com/docs/alloy/latest/)
+
+### Loki
+
+La arquitectura, el funcionamiento y las características que convierten a Loki en una buena solución para almacenar y consultar logs de forma distribuida son muy similares a las de Cortex. Loki sigue una arquitectura basada en microservicios muy similar a la de Cortex, solo que con algunas sutiles diferencias dada la naturaleza de los logs. 
+
+En este caso, Loki se despliega de forma monilítica, es decir, todos los componentes de Loki corren en el mismo proceso.
