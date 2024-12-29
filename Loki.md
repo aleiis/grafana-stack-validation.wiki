@@ -91,4 +91,30 @@ Más información sobre Grafana Alloy en su documentación: [https://grafana.com
 
 La arquitectura, el funcionamiento y las características que convierten a Loki en una buena solución para almacenar y consultar logs de forma distribuida son muy similares a las de Cortex. Loki sigue una arquitectura basada en microservicios muy similar a la de Cortex, solo que con algunas sutiles diferencias dada la naturaleza de los logs. 
 
-En este caso, Loki se despliega de forma monilítica, es decir, todos los componentes de Loki corren en el mismo proceso.
+En este caso, Loki se despliega de forma monilítica, es decir, todos los componentes de Loki corren en el mismo proceso. El modo monolítico se activa añadiendo la sentencia `target: all` al YAML de configuración (de hecho, `all` es el valor por defecto de `target`) o añadiendo el parámetro `-target=all` a la línea de comandos.
+
+Más información sobre los modos de despliegue de Loki: [https://grafana.com/docs/loki/latest/get-started/deployment-modes/](https://grafana.com/docs/loki/latest/get-started/deployment-modes/)
+
+Además de esto, hay que configurar debidamente Loki a traves de un YAML de configuración, aunque muchos valores pueden mantenerse por defecto y no es necesario declararos. A pesar de que existen varios casos de uso, los cuales pueden verse en su documentación, nosotros hemos definido los siguientes campos:
+
+* `auth_enabled`: Desactiva la autenticación, lo que significa que no es necesario proporcionar una cabecera `X-Scope-OrgID` en las solicitudes HTTP, y se utiliza un valor ficticio (`fake`) por defecto.
+
+* `server`: Define la configuración del servidor, como el puerto HTTP en el que escuchará (`3100`).
+
+* `common`: Contiene configuraciones generales del sistema.
+
+   - ring.instance_addr: Dirección IP local utilizada por Loki.
+   - 
+   - 
+   - 
+
+
+
+ring.instance_addr: Dirección IP local utilizada por Loki.
+
+ring.kvstore.store: Configura el almacenamiento del estado del anillo en memoria (inmemory).
+
+replication_factor: Establece el número de copias de los datos. En este caso, 1 es adecuado para un despliegue simple.
+
+path_prefix: Define el directorio base donde Loki almacenará sus archivos.
+
