@@ -103,18 +103,18 @@ Además de esto, hay que configurar debidamente Loki a traves de un YAML de conf
 
 * `common`: Contiene configuraciones generales del sistema.
 
-   - ring.instance_addr: Dirección IP local utilizada por Loki.
-   - 
-   - 
-   - 
+   - `ring.instance_addr`: Dirección IP local utilizada por Loki.
+   - `ring.kvstore.store`: Configura el almacenamiento del estado del anillo en memoria (`inmemory`).
+   - `replication_factor`: Establece el factor de replicación de los datos para en caso de fallo de alguno de los componentes.
+   - `path_prefix`: Define el directorio base donde Loki almacenará sus archivos.
 
+* `schema_config`: Configura el esquema del indice de chunks y donde se guarda.
 
+   - configs: Lista de configuraciones para el esquema del índice de chunks para un periodo de tiempo determinado.
+     - from: Fecha a partir de la cual será utilizada este esquema.
+     - 
+     - 
+     - 
+     - 
 
-ring.instance_addr: Dirección IP local utilizada por Loki.
-
-ring.kvstore.store: Configura el almacenamiento del estado del anillo en memoria (inmemory).
-
-replication_factor: Establece el número de copias de los datos. En este caso, 1 es adecuado para un despliegue simple.
-
-path_prefix: Define el directorio base donde Loki almacenará sus archivos.
 
