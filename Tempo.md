@@ -45,4 +45,23 @@ Más información sobre este agente en su repositorio de GitHub: [https://github
 
 El endpoint al que debe exportar trazas el frontend viene hardcodeado en [/webui/src/otel-instrument.js](https://github.com/aleiis/WASAPhoto/blob/main/webui/src/otel-instrument.js). Esto significa que si queremos cambiarlo debemos editar este archivo y construir una nueva imagen utilizando `Dockerfile.frontend`. Una vez despleguemos el frontend con la nueva imagen todas las trazas generadas por los usuarios llegarán al nuevo endpoint.
 
-### 
+### OTEL Collector
+
+El OTEL Collector solo necesita un YAML de configuración para funcionar. En la configuración hay tres apartados que debemos definir obligatoriamente: `recerivers`, `exporters` y `service`.
+
+En la sección de `receivers`, se definen los receptores que queremos habilitar. En nuestro caso, se define un receptor `otlp` que puede manejar datos mediante el protocolo OTLP enviados tanto por gRPC como por HTTP. Para gRPC, se escucha en el puerto `4317`, mientras que para HTTP se utiliza el puerto `4318`. Es importante configurar el soporte para CORS, permitiendo solicitudes desde cualquier origen HTTP y con cualquier encabezado.
+
+En la sección de `exporters`, se configuran dos exportadores que queremos habilitar. El exportador `otlphttp` envía las trazas procesadas a un endpoint concreto mediante OTLP/HTTP.
+
+Finalmente, en la sección `service`, se define un pipeline de procesamiento para las trazas. Este pipeline usa el receptor `otlp` para recibir los datos y el exportador `otlphttp` para enviarlos a los endpoints configurados.
+
+### Tempo
+
+Tempo sigue una estructura muy parecida a sus homólogos Cortex y Loki, y al igual que estos, solo necesita un archivo de configuración que defina los módulos que queremos habilitar y su comportamiento. De la misma forma que Cortex y Loki, en este caso también desplegamos Tempo de forma monolítica. El modo monolítico corre todos los componentes indispensables en un único proceso. Es la forma más rápida y sencilla de desplegar Tempo, pero no te permite escalarlo horizontalmente incrementando el número de componentes. 
+
+El modo monolítico se activa añadiendo la sentencia `target: all` al YAML de configuración (de hecho, `all` es el valor por defecto de `target`) o añadiendo el parámetro `-target=all` a la línea de comandos.
+
+Más información sobre los modos de despliegue de Tempo: [https://grafana.com/docs/tempo/latest/setup/deployment/](https://grafana.com/docs/tempo/latest/setup/deployment/)
+
+En cuanto a la configuración, a pesar de que existen varios casos de uso, los cuales pueden verse en su documentación, nosotros hemos definido los siguientes campos:
+
