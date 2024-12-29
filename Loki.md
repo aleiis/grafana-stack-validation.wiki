@@ -110,11 +110,16 @@ Además de esto, hay que configurar debidamente Loki a traves de un YAML de conf
 
 * `schema_config`: Configura el esquema del indice de chunks y donde se guarda.
 
-   - configs: Lista de configuraciones para el esquema del índice de chunks para un periodo de tiempo determinado.
-     - from: Fecha a partir de la cual será utilizada este esquema.
-     - 
-     - 
-     - 
-     - 
+   - `configs`: Lista de configuraciones para el esquema del índice de chunks para un periodo de tiempo determinado.
+
+     - `from`: Fecha a partir de la cual será utilizada este esquema.
+     - `store`: Índice utilizado en este esquema.
+     - `object_store`: Almacenamiento de objetos utilizado en este esquema.
+     - `schema`: Versión utilizada en este esquema. Recomendado `v13`.
+     - `index`: Define como se actualiza y se guarda el índice. Por ejemplo, define el prefijo para todas las tablas de periodos y el periodo de las tablas.
+
+* `storage_config`: Configura dónde y cómo Loki almacenará los logs. Utiliza almacenamiento en el sistema de archivos local (`filesystem`), aunque también se pueden usar otros servicios como S3, GCS o Azure. El sistema de archivos local solo debe utilizarse como demostrador, para producción debería configurarse otro servicio.
+
+Para ver todos los valores que se pueden configurar o necesita ayuda para redactar su propio archivo de configuración puede referirse a la referencia de configuración de Loki: [https://grafana.com/docs/loki/latest/configure/](https://grafana.com/docs/loki/latest/configure/).
 
 
