@@ -24,5 +24,15 @@ Por último, Tempo recibe las trazas enviadas por el OTEL Collector para despué
 
 ## Configuración
 
+### Exportación de trazas desde el backend
 
+Si queremos apostar por la instrumentación manual en el backend solo tenemos que especificar en su configuración el endpoint del OTEL Collector para recibir trazas con OTLP/HTTP (normalmente, el puerto `4318`). Una vez reiniciemos el backend con la nueva configuración ya estará exportando trazas al OTEL Collector.
 
+```
+otlp:
+  http_trace_exporter_endpoint: "{hostname}:{port}"
+```
+
+### Exportación de trazas desde el frontend
+
+El endpoint al que debe exportar trazas el frontend viene hardcodeado dentro del archivo /webui/src/[otel-instrument.js](https://github.com/aleiis/WASAPhoto/blob/main/webui/src/otel-instrument.js)
