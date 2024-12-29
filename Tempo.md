@@ -33,6 +33,16 @@ otlp:
   http_trace_exporter_endpoint: "{hostname}:{port}"
 ```
 
+### Exportación de trazas desde el agente de OTEL para Go
+
+Si queremos apostar por la instrumentación automática, el contenedor `autoinstrumentation-go` definido en `docker-compose.yaml` ejecuta un agente de OTEL para Go. Este agente solo necesita acceso al binario que queremos instrumentar y al archivo `/proc` para empezar a generar información de telemetría. Utilizando variables de entorno debemos indicar la ruta al binario dentro del contenedor (`OTEL_GO_AUTO_TARGET_EXE`), el nombre del servicio al que van asignadas las trazas generadas (`OTEL_SERVICE_NAME`) y el endpoint que recibirá las trazas sobre OTLP/HTTP (`OTEL_EXPORTER_OTLP_ENDPOINT`).
+
+🚧 Actualmente, este agente sigue en desarrollo y puede estar incompleto.
+
+Más información sobre este agente en su repositorio de GitHub: [https://github.com/open-telemetry/opentelemetry-go-instrumentation/](https://github.com/open-telemetry/opentelemetry-go-instrumentation/)
+
 ### Exportación de trazas desde el frontend
 
-El endpoint al que debe exportar trazas el frontend viene hardcodeado dentro del archivo /webui/src/[otel-instrument.js](https://github.com/aleiis/WASAPhoto/blob/main/webui/src/otel-instrument.js)
+El endpoint al que debe exportar trazas el frontend viene hardcodeado en [/webui/src/otel-instrument.js](https://github.com/aleiis/WASAPhoto/blob/main/webui/src/otel-instrument.js). Esto significa que si queremos cambiarlo debemos editar este archivo y construir una nueva imagen utilizando `Dockerfile.frontend`. Una vez despleguemos el frontend con la nueva imagen todas las trazas generadas por los usuarios llegarán al nuevo endpoint.
+
+### 
