@@ -64,10 +64,6 @@ Es un agente de autoinstrumentación para Go con OTEL. Monta con volúmenes el b
 
 Una instancia de OpenTelemtry Collector que se encarga de recolectar todas las trazas y enviarlas a Tempo. Es necesario debido a que estamos recolectando trazas generadas por un navegador web y tenemos que lidiar con las políticas CORS. 
 
-### memcached
-
-Un sistema de caché para mejorar el rendimiento de Tempo. No es realmente necesario pero sí recomendado.
-
 ### tempo
 
 Un despliegue de Tempo de forma monolítica para almacenar y consultar trazas. La configuración de Tempo se especifica mediante el fichero `tempo-config.yaml`, que se monta en `/etc/tempo.yaml`.
