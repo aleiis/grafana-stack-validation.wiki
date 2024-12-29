@@ -34,7 +34,7 @@ Más información sobre los drivers de logging de Docker: [https://docs.docker.c
 
 Grafana Alloy nos permite recolectar todos los logs que almacena Docker, procesarlos y enviarlos a Loki. Grafana Alloy tiene una arquitectura basada en componentes que puedes acoplar como mejor necesites para gestionar el flujo de datos de observabilidad entre distintos servicios. Tanto los componentes que queremos utilizar como su comportamiento se define en un YAML de configuración. 
 
-Loki recibe los logs enviados por Grafana Alloy para después ser procesados, almacenados e indexados de forma eficiente en una base de datos distribuida diseñada para gestionar grandes volúmenes de logs de manera eficiente. Si queremos consultar métricas almacenadas en Cortex podermos hacerlo utilizando [LogQL](https://grafana.com/docs/loki/latest/query/).
+Loki recibe los logs enviados por Grafana Alloy para después ser procesados, almacenados e indexados de forma eficiente en una base de datos distribuida diseñada para gestionar grandes volúmenes de logs de manera eficiente. Si queremos consultar métricas almacenadas en Loki podemos hacerlo utilizando [LogQL](https://grafana.com/docs/loki/latest/query/).
 
 ## Configuración
 
