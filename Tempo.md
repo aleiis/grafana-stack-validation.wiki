@@ -63,5 +63,30 @@ El modo monolítico se activa añadiendo la sentencia `target: all` al YAML de c
 
 Más información sobre los modos de despliegue de Tempo: [https://grafana.com/docs/tempo/latest/setup/deployment/](https://grafana.com/docs/tempo/latest/setup/deployment/)
 
-En cuanto a la configuración, a pesar de que existen varios casos de uso, los cuales pueden verse en su documentación, nosotros hemos definido los siguientes campos:
+En cuanto a la configuración, hay muchos valores que pueden mantenerse por defecto y no es necesario declarar. Sí es necesario habilitar y configurar los receptores que vayamos a utilizar dentro de los Distributors. También debemos especificar el tipo de almacenamiento que queremos utilizar y configurarlo debidamente dentro del objeto `storage`.
 
+En la [documentación oficial de Tempo](https://grafana.com/docs/tempo/latest/) podemos encontrar distintos casos de uso que nos pueden servir de ejemplo para redactar nuestro propio archivo de configuración. La referencia de configuración también podría ser útil en caso de que desee redactar su propia documentación: https://grafana.com/docs/tempo/latest/configuration/
+
+## Service Graph
+
+Un grafo de servicios proporciona una representación visual sobre las interrelaciones entre los distintos servicios de un sistema distribuido. Estos gráficos facilitan la comprensión de la estructura del sistema, las conexiones y dependencias entre sus componentes, y ofrecen una visión general de la salud del sistema al mostrar tasas de error, latencias y otros datos relevantes. 
+
+El componente *metrics-generator* de Tempo procesa las trazas y genera este grafo en forma de métricas de Prometheus. Analiza las trazas buscando relaciones padre-hijo que representan solicitudes entre servicios, utilizando las convenciones semánticas de OpenTelemetry para detectar diversos tipos de solicitudes, incluyendo:
+
+- Solicitudes directas entre dos servicios, donde el span saliente tiene `span.kind` como `client` y el entrante como `server`.
+
+- Solicitudes a través de un sistema de mensajería, con `span.kind` `producer` en el span saliente y `consumer` en el entrante.
+
+- Solicitudes a bases de datos, identificadas por spans con `span.kind`=`client` y atributos como `db.name` o `db.system`.
+
+Los spans que puedan emparejarse para formar una solicitud se almacenan en memoria hasta que se reciba su par correspondiente o se alcance el tiempo máximo de espera. Las series temporales de métricas generadas incluyen las etiquetas `client` y `server` que corresponden al servicio que realiza la solicitud y al que la recibe, respectivamente. 
+
+Además, Tempo también puede identificar nodos virtuales, que son partes del ciclo de vida de una traza cuyos spans no se pueden recopilar, ya sea porque están fuera de alcance (por ejemplo, un servicio externo de procesamiento de pagos) o no están instrumentados (por ejemplo, una base de datos). 
+
+En el caso de WASAPhoto, los spans generados por el frontend que representan solicitudes a la API del backend vienen etiquetados con `span.kind`=`client`, mientras que los spans generados por el backend que representan el manejo de las solicitudes del frontend vienen etiquetados con `span.kind`=`server`. Del mismo modo, los spans generados por el backend que representen solicitudes a la base de datos deben venir etiquetados con `span.kind`=`client` y `db.name` para identificar el nodo virtual que representa la base de datos.
+
+Para generar el grafo de servicios, es necesario activar el módulo ***metrics-generator*** en la configuración. Las métricas generadas se envían a Cortex mediante el protocolo ***remote write*** para ser almacenadas. También podemos especificar la ruta en las que se guardan las trazas temporalmente y una lista de etiquetas que queremos que se añadan a las métricas generadas. 
+
+En Grafana, el grafo de servicios se configura vinculando dentro del datasource de Tempo el backend de Cortex donde se envían las métricas. Una vez configurados, Grafana utiliza las métricas generadas por Tempo para mostrar visualmente las tasas de solicitudes, tasas de error y duraciones entre servicios.
+
+Más información sobre los grafos de servicio de Tempo: [https://grafana.com/docs/tempo/latest/metrics-generator/service_graphs/](https://grafana.com/docs/tempo/latest/metrics-generator/service_graphs/)
